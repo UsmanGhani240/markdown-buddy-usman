@@ -1,0 +1,68 @@
+---
+title: "Documentation: Synthetic Sales Summary"
+author: "Student"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output: html_document
+---
+
+# Purpose
+
+This document describes `sales_summary.R`, an introductory R script that calculates revenue from fictional sales transactions and summarizes revenue by product. The dataset is synthetic and contains no real customer information.
+
+## Inputs
+
+The script creates its input data internally. The transaction table contains:
+
+- `product`: the product name.
+- `quantity`: the number of units sold.
+- `unit_price`: the price per unit, in dollars.
+
+No external CSV file or additional R package is required for the script.
+
+## Process
+
+For each transaction, revenue is calculated as quantity multiplied by unit price. The script then calculates total revenue and uses `aggregate()` to sum revenue for each product.
+
+```{r example-data, eval=TRUE}
+sales <- data.frame(
+  product = c("Notebook", "Pen", "Folder", "Notebook", "Pen"),
+  quantity = c(3, 10, 4, 2, 5),
+  unit_price = c(4.50, 1.25, 2.00, 4.50, 1.25),
+  stringsAsFactors = FALSE
+)
+sales$revenue <- sales$quantity * sales$unit_price
+head(sales)
+```
+
+## Outputs
+
+The script produces:
+
+1. A transaction-level `revenue` column.
+2. A numeric overall revenue total.
+3. A product-level revenue summary printed to the console.
+
+## How to Run the Script
+
+From the project directory, run:
+
+```{r run-instructions, eval=FALSE}
+source("sales_summary.R")
+```
+
+## Example Summary
+
+```{r summary-output}
+total_revenue <- sum(sales$revenue)
+revenue_by_product <- aggregate(revenue ~ product, data = sales, FUN = sum)
+total_revenue
+revenue_by_product
+```
+
+## Limitations
+
+The data are intentionally small and fictional. The script does not handle missing values, currency conversion, discounts, taxes, or real-world data validation. It is intended for learning and documentation practice, not operational financial reporting.
+
+## AI Assistance Declaration
+
+AI Assistance Declaration: I used ChatGPT to help outline and draft this R Markdown documentation and example code. Prompts used: “Here’s my R script description. Suggest Markdown formatting and code block examples”; “Add syntax highlighting and improve section organization (e.g., Purpose, Inputs, Outputs)”; and “Is the Markdown consistent with R Markdown best practices?” I reviewed the generated structure and code examples for consistency with the accompanying script. The code should be run and this document knitted in RStudio or Posit Cloud before submission. I am responsible for the accuracy and originality of this work.
